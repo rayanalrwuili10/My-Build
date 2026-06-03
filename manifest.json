@@ -1,0 +1,23 @@
+{
+  "name": "تجميعتي",
+  "short_name": "تجميعتي",
+  "description": "تطبيق تجميعات الكمبيوتر الشامل من أقدم إلى أحدث القطع",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl"
+}

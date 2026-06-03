@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق تجميعات الكمبيوتر - كل العصور</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d4af37">
+<link rel="icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>تجميعتي <span class="gold-text"</span></h1>
+                    <span class="subtitle">من أول معالج في التاريخ إلى أحدث القطع</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="currency-badge">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>SAR</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع الليلي/النهاري">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                    <span class="toggle-track"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="manual-build">
+                <i class="fas fa-tools"></i>
+                <span>بناء يدوي</span>
+                <small>اختر كل قطعة بنفسك</small>
+            </button>
+            <button class="tab-btn" data-tab="budget-build">
+                <i class="fas fa-coins"></i>
+                <span>تجميعة بالسعر</span>
+                <small>أحدث القطع بميزانيتك</small>
+            </button>
+            <button class="tab-btn" data-tab="compatibility-finder">
+                <i class="fas fa-puzzle-piece"></i>
+                <span>بحث التوافق</span>
+                <small>معالج ⇄ مذربورد</small>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tab 1: Manual Build -->
+            <section class="tab-content active" id="manual-build">
+                <div class="build-grid">
+                    <!-- CPU Card -->
+                    <div class="part-card" data-part="cpu">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                            <div class="card-title-area">
+                                <h3>المعالج <span class="en-label">CPU</span></h3>
+                                <span class="card-badge">الخطوة 1</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن المعالج..." data-target="cpuSelect">
+                            </div>
+                            <select class="part-select" id="cpuSelect" size="8">
+                                <option value="">-- اختر المعالج --</option>
+                            </select>
+                            <div class="selected-info" id="cpuInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- Motherboard Card -->
+                    <div class="part-card" data-part="motherboard">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-th"></i></div>
+                            <div class="card-title-area">
+                                <h3>المذربورد <span class="en-label">Motherboard</span></h3>
+                                <span class="card-badge">الخطوة 2</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن المذربورد..." data-target="moboSelect">
+                            </div>
+                            <select class="part-select" id="moboSelect" size="8">
+                                <option value="">-- اختر المذربورد --</option>
+                            </select>
+                            <div class="selected-info" id="moboInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- GPU Card -->
+                    <div class="part-card" data-part="gpu">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-tv"></i></div>
+                            <div class="card-title-area">
+                                <h3>كرت الشاشة <span class="en-label">GPU</span></h3>
+                                <span class="card-badge">الخطوة 3</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن كرت الشاشة..." data-target="gpuSelect">
+                            </div>
+                            <select class="part-select" id="gpuSelect" size="8">
+                                <option value="">-- اختر كرت الشاشة --</option>
+                            </select>
+                            <div class="selected-info" id="gpuInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- RAM Card -->
+                    <div class="part-card" data-part="ram">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-memory"></i></div>
+                            <div class="card-title-area">
+                                <h3>الرامات <span class="en-label">RAM</span></h3>
+                                <span class="card-badge">الخطوة 4</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن الرامات..." data-target="ramSelect">
+                            </div>
+                            <select class="part-select" id="ramSelect" size="8">
+                                <option value="">-- اختر الرامات --</option>
+                            </select>
+                            <div class="selected-info" id="ramInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- Storage Card -->
+                    <div class="part-card" data-part="storage">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-hdd"></i></div>
+                            <div class="card-title-area">
+                                <h3>التخزين <span class="en-label">SSD / HDD</span></h3>
+                                <span class="card-badge">الخطوة 5</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن التخزين..." data-target="storageSelect">
+                            </div>
+                            <select class="part-select" id="storageSelect" size="8">
+                                <option value="">-- اختر التخزين --</option>
+                            </select>
+                            <div class="selected-info" id="storageInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- PSU Card -->
+                    <div class="part-card" data-part="psu">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="card-title-area">
+                                <h3>مزود الطاقة <span class="en-label">PSU</span></h3>
+                                <span class="card-badge">الخطوة 6</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن مزود الطاقة..." data-target="psuSelect">
+                            </div>
+                            <select class="part-select" id="psuSelect" size="8">
+                                <option value="">-- اختر مزود الطاقة --</option>
+                            </select>
+                            <div class="selected-info" id="psuInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- Case Card -->
+                    <div class="part-card" data-part="case">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                            <div class="card-title-area">
+                                <h3>الكيس <span class="en-label">Case</span></h3>
+                                <span class="card-badge">الخطوة 7</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن الكيس..." data-target="caseSelect">
+                            </div>
+                            <select class="part-select" id="caseSelect" size="8">
+                                <option value="">-- اختر الكيس --</option>
+                            </select>
+                            <div class="selected-info" id="caseInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cooler Card -->
+                    <div class="part-card" data-part="cooler">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-snowflake"></i></div>
+                            <div class="card-title-area">
+                                <h3>مبرد المعالج <span class="en-label">Cooler</span></h3>
+                                <span class="card-badge">الخطوة 8</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن المبرد..." data-target="coolerSelect">
+                            </div>
+                            <select class="part-select" id="coolerSelect" size="8">
+                                <option value="">-- اختر المبرد --</option>
+                            </select>
+                            <div class="selected-info" id="coolerInfo"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button class="btn-check" id="checkCompatibilityBtn">
+                        <i class="fas fa-check-circle"></i> فحص التوافق
+                    </button>
+                    <button class="btn-reset" id="resetBuildBtn">
+                        <i class="fas fa-redo"></i> إعادة تعيين
+                    </button>
+                </div>
+                <div class="result-panel" id="compatibilityResult"></div>
+                <div class="total-price-panel" id="totalPricePanel"></div>
+            </section>
+
+            <!-- Tab 2: Budget Build -->
+            <section class="tab-content" id="budget-build">
+                <div class="budget-container">
+                    <div class="budget-card">
+                        <div class="budget-icon"><i class="fas fa-coins"></i></div>
+                        <h2>ابني تجميعتك بأحدث القطع وبميزانيتك</h2>
+                        <p>نختار أحدث المعالجات والكروت المتوافقة حسب السعر</p>
+                        <div class="budget-input-group">
+                            <input type="number" id="budgetInput" class="budget-input" placeholder="مثال: 5000" min="500" max="100000" step="100" dir="ltr">
+                            <span class="currency-label">ريال سعودي</span>
+                        </div>
+                        <div class="budget-presets">
+                            <span>ميزانيات مقترحة:</span>
+                            <button class="preset-btn" data-budget="800">800</button>
+                            <button class="preset-btn" data-budget="1500">1,500</button>
+                            <button class="preset-btn" data-budget="3000">3,000</button>
+                            <button class="preset-btn" data-budget="5000">5,000</button>
+                            <button class="preset-btn" data-budget="8000">8,000</button>
+                            <button class="preset-btn" data-budget="12000">12,000</button>
+                            <button class="preset-btn" data-budget="25000">25,000</button>
+                        </div>
+                        <button class="btn-build" id="buildByBudgetBtn">
+                            <i class="fas fa-magic"></i> بناء التجميعة العصرية
+                        </button>
+                    </div>
+                    <div class="budget-result" id="budgetResult"></div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Compatibility Finder -->
+            <section class="tab-content" id="compatibility-finder">
+                <div class="finder-container">
+                    <div class="finder-card">
+                        <div class="finder-section">
+                            <h3><i class="fas fa-microchip"></i> اختر المعالج لعرض المذربوردات المتوافقة</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن معالج..." data-target="finderCpuSelect">
+                            </div>
+                            <select class="part-select finder-select" id="finderCpuSelect" size="8">
+                                <option value="">-- اختر المعالج --</option>
+                            </select>
+                            <button class="btn-find" id="findMoboBtn">
+                                <i class="fas fa-search"></i> عرض المذربوردات المتوافقة
+                            </button>
+                            <div class="finder-results" id="moboResults"></div>
+                        </div>
+                        <div class="divider"><span>أو</span></div>
+                        <div class="finder-section">
+                            <h3><i class="fas fa-th"></i> اختر المذربورد لعرض المعالجات المتوافقة</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="part-search" placeholder="ابحث عن مذربورد..." data-target="finderMoboSelect">
+                            </div>
+                            <select class="part-select finder-select" id="finderMoboSelect" size="8">
+                                <option value="">-- اختر المذربورد --</option>
+                            </select>
+                            <button class="btn-find" id="findCpuBtn">
+                                <i class="fas fa-search"></i> عرض المعالجات المتوافقة
+                            </button>
+                            <div class="finder-results" id="cpuResults"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 PC Builder Pro – جميع الأسعار بالريال السعودي | قاعدة بيانات: من Intel 4004 إلى أحدث Ryzen</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
